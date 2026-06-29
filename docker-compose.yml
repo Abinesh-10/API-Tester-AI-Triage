@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: apiscanner_postgres
+    environment:
+      POSTGRES_USER: apiscanner
+      POSTGRES_PASSWORD: apiscanner
+      POSTGRES_DB: apiscanner
+    ports:
+      - "5432:5432"
+    volumes:
+      - apiscanner_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apiscanner"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Deliberately-vulnerable practice target. This is the ONLY kind of target
+  # this tool is intended for (see README "Ethics & usage boundary").
+  juiceshop:
+    image: bkimminich/juice-shop:latest
+    container_name: apiscanner_juiceshop
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  apiscanner_pgdata:

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+*.pdf
+!docs/**/*.pdf
+.vite/
+
+# Stray tsc -b emit from the composite vite config project
+frontend/vite.config.js
+frontend/vite.config.d.ts
